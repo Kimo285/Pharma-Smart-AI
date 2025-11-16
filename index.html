@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PharmaSmart AI Pro Max</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta name="description" content="PharmaSmart AI Pro Max - المتجر الذكي للصيدليات. نظام مخازن بحسب المحافظات، مساعد AI، إدارة متقدمة للأدمن." />
+<style>
+:root{
+  --primary:#007BFF;
+  --accent:#A6E3A1;
+  --dark:#0b2545;
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --text:#222;
+  --muted:#666;
+  --radius:10px;
+  --shadow: 0 6px 20px rgba(11,37,69,0.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Tajawal',sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  direction:rtl;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* container */
+.container{max-width:1180px;margin:0 auto;padding:18px}
+
+/* header */
+header{
+  background:var(--card);
+  box-shadow:var(--shadow);
+  position:sticky;top:0;z-index:40;border-bottom:1px solid #eef3fb;
+}
+.header-inner{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 18px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--primary)}
+.logo .pill{width:40px;height:40px;background:linear-gradient(135deg,var(--primary),#0a66d1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
+.search-bar{flex:1;max-width:600px;margin:0 16px;position:relative}
+.search-bar input{width:100%;padding:12px 44px 12px 14px;border-radius:10px;border:1px solid #e6edf6;background:#fff;font-size:14px}
+.search-bar .fa-search{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.controls{display:flex;align-items:center;gap:10px}
+
+/* province selector */
+.province-selector{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg);border-radius:10px;border:1px solid #e8f0fb;cursor:pointer}
+.province-selector:hover{box-shadow:0 4px 14px rgba(0,0,0,0.04)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--primary),#0056b3);color:#fff;padding:48px 0;margin-bottom:24px;border-radius:10px}
+.hero .hero-inner{display:flex;gap:20px;align-items:center;justify-content:space-between}
+.hero-text h1{margin:0;font-size:28px}
+.hero-text p{opacity:0.95;margin-top:8px;color:rgba(255,255,255,0.93)}
+.hero-cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff}
+
+/* layout */
+.grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+
+/* products */
+.products{background:var(--card);padding:16px;border-radius:10px;box-shadow:var(--shadow)}
+.products-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.categories{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 12px;background:#f2f7fb;border-radius:999px;border:1px solid #e6f0fb;cursor:pointer;font-weight:500}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;border:1px solid #eef3fb;box-shadow:0 6px 18px rgba(11,37,69,0.03)}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.card-body{padding:12px}
+.card h4{margin:0 0 8px;font-size:15px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.price{font-weight:700;color:var(--primary);margin-bottom:8px}
+.card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* sidebar */
+.sidebar .widget{background:var(--card);padding:14px;border-radius:10px;margin-bottom:14px;box-shadow:var(--shadow)}
+.user-toggle{display:flex;gap:8px;align-items:center}
+.user-toggle button{padding:8px 10px;border-radius:8px;border:1px solid #e6f0fb;background:transparent;cursor:pointer}
+.user-toggle button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cart-summary{display:flex;gap:10px;align-items:center;justify-content:space-between}
+
+/* footer */
+footer{padding:24px 18px;margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(11,37,69,0.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:80}
+.modal{background:var(--card);border-radius:12px;padding:18px;max-width:520px;width:100%;box-shadow:0 12px 40px rgba(11,37,69,0.12)}
+.provinces-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+.province-option{padding:10px;border-radius:8px;border:1px solid #e8f4fb;background:var(--bg);cursor:pointer;text-align:center}
+.province-option:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* small */
+.small{font-size:12px;color:var(--muted)}
+
+/* notification pill */
+.pill-notice{display:inline-block;background:var(--accent);padding:6px 10px;border-radius:999px;color:#063; font-weight:700}
+
+/* helper */
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="#">
+      <div class="pill">A</div>
+      <div>
+        <div style="font-weight:700">PharmaSmart AI</div>
+        <div class="small">المتجر الذكي للصيدليات</div>
+      </div>
+    </a>
+
+    <div class="search-bar" style="flex:1;">
+      <input id="searchInput" placeholder="ابحث عن منتج، فئة، أو دواء..." aria-label="بحث" />
+      <i class="fa fa-search"></i>
+    </div>
+
+    <div class="controls">
+      <div class="province-selector" id="provinceSelector" title="اختر محافظتك">
+        <i class="fa fa-location-dot"></i>
+        <span id="currentProvince">اختر المحافظة</span>
+        <i class="fa fa-chevron-down"></i>
+      </div>
+
+      <div class="auth-actions">
+        <button class="btn btn-ghost" id="loginBtn">تسجيل الدخول</button>
+        <button class="btn btn-primary" id="signupBtn">إنشاء حساب</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text" style="flex:1">
+        <h1>PharmaSmart AI Pro Max</h1>
+        <p>متجر إلكتروني ذكي متعدد اللغات: نظام مخازن بحسب المحافظات، مساعد AI، إدارة متقدمة.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="startShop">اختر محافظتك وابدأ التسوق</button>
+          <button class="btn btn-ghost" id="openBot">تحدث مع البوت 🤖</button>
+          <span class="pill-notice">حد أدنى للطلب للعملاء: 200 ج. للصيدليات: 400 ج.</span>
+        </div>
+      </div>
+      <div style="width:360px;text-align:center">
+        <img src="https://cdn.pixabay.com/photo/2017/08/30/07/56/medical-2696351_1280.png" alt="Pharmacy" style="max-width:100%;border-radius:12px" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container grid">
+  <!-- main content -->
+  <div>
+    <div class="products" aria-live="polite">
+      <div class="products-header">
+        <div>
+          <h3 style="margin:0">المنتجات الأكثر طلباً</h3>
+          <div class="small">عرض المنتجات حسب المخزن ونوع المستخدم</div>
+        </div>
+        <div>
+          <button class="chip" id="viewAll">عرض الكل</button>
+        </div>
+      </div>
+
+      <div class="categories" id="categories">
+        <div class="chip active" data-cat="all">جميع المنتجات</div>
+        <div class="chip" data-cat="pain">مسكنات الألم</div>
+        <div class="chip" data-cat="antibiotic">مضادات حيوية</div>
+        <div class="chip" data-cat="vitamins">فيتامينات</div>
+        <div class="chip" data-cat="skincare">العناية بالبشرة</div>
+        <div class="chip" data-cat="baby">مستلزمات الأطفال</div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- JS will populate -->
+      </div>
+    </div>
+
+    <!-- AI assistant / Bot placeholder -->
+    <div style="margin-top:18px">
+      <div class="card" style="padding:14px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--shadow)">
+        <h4 style="margin-bottom:8px">مساعد الذكاء الاصطناعي</h4>
+        <p class="small">البوت الذكي داخل المتجر — يقرأ الروشتات، يقترح منتجات، ويقدم توصيات محلية.</p>
+        <div style="margin-top:10px">
+          <button class="btn btn-primary" id="aiDemo">تجربة المساعد الذكي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- sidebar -->
+  <aside class="sidebar" style="width:320px">
+    <div class="widget">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div class="small">نوع المستخدم</div>
+          <div style="font-weight:700">التبديل بين العملاء و الصيدليات</div>
+        </div>
+      </div>
+      <div style="margin-top:10px" class="user-toggle" role="tablist">
+        <button id="userCustomer" class="active" aria-pressed="true">عميل</button>
+        <button id="userPharmacy">صيدلية</button>
+      </div>
+    </div>
+
+    <div class="widget">
+      <h4 style="margin-top:0">ملخص السلة</h4>
+      <div class="cart-summary">
+        <div>
+          <div style="font-weight:700" id="cartTotal">0 ج</div>
+          <div class="small">إجمالي السلة</div>
+        </div>
+        <div style="text-align:left">
+          <div style="font-weight:700" id="cartCount">0</div>
+          <div class="small">عناصر</div>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-primary" id="checkoutBtn">إتمام الطلب</button>
+      </div>
+      <div class="small" style="margin-top:8px;color:var(--muted)">سيتم تطبيق الحد الأدنى تلقائياً قبل الدفع</div>
+    </div>
+
+    <div class="widget">
+      <h4 style="margin:0 0 8px 0">التواصل</h4>
+      <div class="small">Email: info@pharmasmart.com</div>
+      <div class="small" style="margin-top:6px">WhatsApp: 01234567890</div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div>© جميع الحقوق محفوظة 2025 PharmaSmart AI Pro Max</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="#" class="small">سياسة الخصوصية</a>
+        <a href="#" class="small">الشروط</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- province modal -->
+<div id="provinceModal" class="modal-overlay hidden" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="اختيار المحافظة">
+    <h3 style="margin-top:0;color:var(--primary)">اختر محافظتك</h3>
+    <p class="small">اختر المحافظة التي تتواجد فيها ليتم عرض المنتجات المناسبة لمخزنك</p>
+
+    <div class="provinces-grid" id="provincesGrid">
+      <!-- JS populate -->
+    </div>
+
+    <div style="margin-top:12px;text-align:center">
+      <button class="btn btn-ghost" id="closeProvince">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Mock data: provinces, products, warehouses (quantity visible to admin only)
+const provinces = [
+  { id: 'القاهرة', email:'cairo@pharmasmart.com', whatsapp:'01000000001' },
+  { id: 'الجيزة', email:'giza@pharmasmart.com', whatsapp:'01000000002' },
+  { id: 'الإسكندرية', email:'alex@pharmasmart.com', whatsapp:'01000000003' },
+  { id: 'المنيا', email:'minya@pharmasmart.com', whatsapp:'01000000004' }
+];
+
+const products = [
+  { id:1, name:'باراسيتامول 500 مجم', cat:'pain', price:25, desc:'مسكن للألم وخافض للحرارة - 20 قرص', img:'https://cdn.pixabay.com/photo/2017/01/13/04/56/medication-1977240_1280.jpg', visibleTo:'both' },
+  { id:2, name:'فيتامين سي 1000 مجم', cat:'vitamins', price:45, desc:'مكمل لتقوية المناعة - 30 كبسولة', img:'https://cdn.pixabay.com/photo/2016/11/22/19/15/bandage-1850134_1280.jpg', visibleTo:'both' },
+  { id:3, name:'أموكسيسيلين 500 مجم', cat:'antibiotic', price:35, desc:'مضاد حيوي واسع المجال - 12 كبسولة', img:'https://cdn.pixabay.com/photo/2017/08/03/19/36/medication-257-1977240_1280.jpg', visibleTo:'pharmacy' },
+  { id:4, name:'كريم الترطيب', cat:'skincare', price:30, desc:'كريم ترطيب البشرة - 50 مل', img:'https://cdn.pixabay.com/photo/2017/08/07/20/08/pills-2608597_1280.jpg', visibleTo:'both' },
+  { id:5, name:'مستلزمات طفل - حفاضات', cat:'baby', price:120, desc:'حفاضات مقاس متوسط', img:'https://cdn.pixabay.com/photo/2015/06/24/15/45/baby-820406_1280.jpg', visibleTo:'both' }
+];
+
+// state
+let state = {
+  selectedProvince: localStorage.getItem('selectedProvince') || null,
+  userType: localStorage.getItem('userType') || 'customer', // 'customer' or 'pharmacy'
+  cart: [], // {productId, qty}
+  minOrder: { customer:200, pharmacy:400 }
+};
+
+// DOM refs
+const provinceSelector = document.getElementById('provinceSelector');
+const provinceModal = document.getElementById('provinceModal');
+const currentProvince = document.getElementById('currentProvince');
+const provincesGrid = document.getElementById('provincesGrid');
+const productsGrid = document.getElementById('productsGrid');
+const categories = document.getElementById('categories');
+const userCustomer = document.getElementById('userCustomer');
+const userPharmacy = document.getElementById('userPharmacy');
+const cartCountEl = document.getElementById('cartCount');
+const cartTotalEl = document.getElementById('cartTotal');
+const checkoutBtn = document.getElementById('checkoutBtn');
+const startShop = document.getElementById('startShop');
+const searchInput = document.getElementById('searchInput');
+
+// init
+function init(){
+  renderProvinces();
+  renderProducts();
+  renderProvinceUI();
+  renderUserToggle();
+  renderCart();
+  bindUI();
+}
+function bindUI(){
+  provinceSelector.addEventListener('click', openProvinceModal);
+  document.getElementById('closeProvince').addEventListener('click', closeProvinceModal);
+  startShop.addEventListener('click', openProvinceModal);
+  document.getElementById('openBot').addEventListener('click', ()=>alert('بوت الطلبات: ابدأ بسؤال المحافظة... (نموذج توضيحي)'));
+  document.getElementById('aiDemo').addEventListener('click', ()=>alert('مساعد AI: ميزة توضيحية — يمكن تنفيذ OCR و NLP في الباك إند لاحقاً.'));
+  userCustomer.addEventListener('click', ()=>setUserType('customer'));
+  userPharmacy.addEventListener('click', ()=>setUserType('pharmacy'));
+  checkoutBtn.addEventListener('click', onCheckout);
+  searchInput.addEventListener('input', onSearch);
+  document.addEventListener('click', function(e){
+    if(e.target.classList.contains('add-to-cart')){
+      const id = Number(e.target.dataset.id);
+      addToCart(id);
+    }
+    if(e.target.classList.contains('category-chip')){
+      const cat = e.target.dataset.cat;
+      document.querySelectorAll('.category-chip').forEach(c=>c.classList.remove('active'));
+      e.target.classList.add('active');
+      renderProducts(cat);
+    }
+  });
+}
+
+// provinces rendering
+function renderProvinces(){
+  provincesGrid.innerHTML = '';
+  provinces.forEach(p=>{
+    const div = document.createElement('div');
+    div.className = 'province-option';
+    div.textContent = p.id;
+    div.dataset.email = p.email;
+    div.addEventListener('click', ()=>{
+      selectProvince(p.id);
+    });
+    provincesGrid.appendChild(div);
+  });
+}
+function openProvinceModal(){
+  provinceModal.classList.remove('hidden');
+  provinceModal.setAttribute('aria-hidden','false');
+}
+function closeProvinceModal(){
+  provinceModal.classList.add('hidden');
+  provinceModal.setAttribute('aria-hidden','true');
+}
+function selectProvince(id){
+  state.selectedProvince = id;
+  localStorage.setItem('selectedProvince', id);
+  currentProvince.textContent = id;
+  closeProvinceModal();
+  renderProducts();
+  alert('تم اختيار محافظة ' + id);
+}
+function renderProvinceUI(){
+  if(state.selectedProvince){
+    currentProvince.textContent = state.selectedProvince;
+  }
+}
+
+// products rendering
+function renderProducts(category='all'){
+  productsGrid.innerHTML = '';
+  const visible = products.filter(p=>{
+    const okCat = category==='all' ? true : p.cat===category;
+    const okUser = (p.visibleTo==='both') || (p.visibleTo==='pharmacy' && state.userType==='pharmacy');
+    return okCat && okUser;
+  });
+  if(visible.length===0){
+    productsGrid.innerHTML = '<div class="small">لا توجد منتجات لعرضها</div>';
+    return;
+  }
+  visible.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.name}" loading="lazy" />
+      <div class="card-body">
+        <h4>${p.name}</h4>
+        <p class="small">${p.desc}</p>
+        <div class="price">${p.price} جنيه</div>
+        <div class="card-actions">
+          <button class="btn btn-primary add-to-cart" data-id="${p.id}">أضف إلى السلة</button>
+          <i class="far fa-heart" style="margin-inline-start:8px; color:#ccc"></i>
+        </div>
+      </div>
+    `;
+    productsGrid.appendChild(card);
+  });
+}
+
+// user toggle
+function setUserType(type){
+  state.userType = type;
+  localStorage.setItem('userType', type);
+  if(type==='customer'){
+    userCustomer.classList.add('active'); userPharmacy.classList.remove('active');
+  } else {
+    userPharmacy.classList.add('active'); userCustomer.classList.remove('active');
+  }
+  renderProducts();
+  renderCart(); // min order may change
+}
+function renderUserToggle(){
+  if(state.userType==='pharmacy'){
+    userPharmacy.classList.add('active'); userCustomer.classList.remove('active');
+  } else {
+    userCustomer.classList.add('active'); userPharmacy.classList.remove('active');
+  }
+}
+
+// cart logic
+function addToCart(productId){
+  const prod = products.find(p=>p.id===productId);
+  if(!prod){ alert('المنتج غير موجود'); return; }
+  const existing = state.cart.find(i=>i.productId===productId);
+  if(existing) existing.qty++;
+  else state.cart.push({productId, qty:1});
+  renderCart();
+  alert('تم إضافة ' + prod.name + ' إلى السلة');
+}
+function renderCart(){
+  let count = state.cart.reduce((s,i)=>s+i.qty,0);
+  let total = state.cart.reduce((s,i)=> {
+    const p = products.find(x=>x.id===i.productId);
+    return s + (p.price * i.qty);
+  },0);
+  cartCountEl.textContent = count;
+  cartTotalEl.textContent = total + ' ج';
+}
+function onCheckout(){
+  if(!state.selectedProvince){
+    alert('عذراً، اختر محافظتك أولاً');
+    openProvinceModal();
+    return;
+  }
+  const total = state.cart.reduce((s,i)=> {
+    const p = products.find(x=>x.id===i.productId);
+    return s + (p.price * i.qty);
+  },0);
+  const min = state.minOrder[state.userType];
+  if(total < min){
+    alert(`عذراً، الحد الأدنى للطلب لنوع المستخدم هذا هو ${min} جنيه. قيمة سلتك: ${total} جنيه.`);
+    return;
+  }
+  // Simulate order creation and sending email to warehouse/admin
+  const order = {
+    id: 'ORD' + Date.now(),
+    province: state.selectedProvince,
+    userType: state.userType,
+    items: state.cart.slice(),
+    total
+  };
+  // In production: send to backend via API and use Nodemailer to email warehouse & admin
+  // For demo: show confirmation
+  alert('تم إنشاء الطلب بنجاح!\nرقم الطلب: ' + order.id + '\nسوف تتلقى اتصالاً لتأكيد الطلب خلال 24 ساعة.');
+  // clear cart
+  state.cart = [];
+  renderCart();
+}
+
+// search (basic autocomplete & filter)
+function onSearch(e){
+  const q = e.target.value.trim().toLowerCase();
+  if(q.length < 1){ renderProducts(); return; }
+  const results = products.filter(p=>{
+    const okUser = (p.visibleTo==='both') || (p.visibleTo==='pharmacy' && state.userType==='pharmacy');
+    return okUser && (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+  });
+  productsGrid.innerHTML = '';
+  if(results.length===0){
+    productsGrid.innerHTML = '<div class="small">لا توجد نتائج لبحثك</div>';
+    return;
+  }
+  results.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.name}" loading="lazy" />
+      <div class="card-body">
+        <h4>${p.name}</h4>
+        <p class="small">${p.desc}</p>
+        <div class="price">${p.price} جنيه</div>
+        <div class="card-actions">
+          <button class="btn btn-primary add-to-cart" data-id="${p.id}">أضف إلى السلة</button>
+          <i class="far fa-heart" style="margin-inline-start:8px; color:#ccc"></i>
+        </div>
+      </div>
+    `;
+    productsGrid.appendChild(card);
+  });
+}
+
+// small helpers: populate categories with data attributes
+(function wireCategories(){
+  const catContainer = document.getElementById('categories');
+  catContainer.querySelectorAll('.chip').forEach(ch=>{
+    ch.classList.add('category-chip');
+    ch.dataset.cat = ch.dataset.cat || ch.textContent.trim().toLowerCase();
+  });
+})();
+
+// init app
+init();
+
+</script>
+</body>
+</html>
